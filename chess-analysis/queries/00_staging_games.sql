@@ -1,8 +1,9 @@
 /*
 00_staging_games.sql
-View: da-course.chess_analytics.games
-Source: chess_analytics.raw_games (chess.com API, loaded by load_games.py)
-Grain: one row per game, from my point of view
+View:   da-course-514702.chess_analytics.games
+Source: da-course-514702.chess_analytics.raw_games (chess.com API, loaded by load_games.py)
+        da-course-514702.chess_analytics.eco_families (ECO code -> opening family lookup)
+Grain:  one row per game, from my point of view
 
 Filters:
   rules = 'chess'         standard chess only (no variants)
@@ -14,13 +15,15 @@ Columns:
   game_url            chess.com game URL; unique key
   end_time            TIMESTAMP (UTC); use for ordering
   end_time_local      DATETIME in America/New_York; use for hour/day analysis
-  eco_slug            opening slug from the eco URL (to be parsed into opening)
+  time_class          bullet / blitz / rapid; partition rating queries by this
+  time_control        starting seconds per side
   my_color            'white' / 'black'
   my_rating           my rating after the game
   opp_rating          opponent's rating after the game
+  eco_code            ECO code from the PGN header (e.g. B10)
+  opening_family      opening family from eco_families, joined on eco_code
+  opening_line        chess.com's opening name from the eco URL, moves removed
   my_result_code      raw chess.com result code for my side
-  time_class          bullet / blitz / rapid; partition rating queries by this
-  time_control        starting seconds per side
   result              win / loss / draw
                         draw = agreed, repetition, stalemate, insufficient,
                                50move, timevsinsufficient
@@ -33,6 +36,8 @@ Notes:
   show a few seconds remaining.
 */
 
+CREATE OR REPLACE VIEW `da-course-514702.chess_analytics.games` AS
+
 WITH base as (
   SELECT
     *,
@@ -40,7 +45,7 @@ WITH base as (
     WHEN lower(white.username) = 'shugot'
       THEN 'white'
     ELSE 'black' END as my_color
-  FROM chess_analytics.raw_games
+  FROM `da-course-514702.chess_analytics.raw_games`
   WHERE rules = 'chess' and time_control in ('60', '180', '300', '600', '1800') AND rated
   -- only looking at standard chess format, rated games, with no increment time controls.
 ),
@@ -52,8 +57,7 @@ my_pov as (
     DATETIME(TIMESTAMP_SECONDS(end_time),'America/New_York') as end_time_local,
     REGEXP_EXTRACT(pgn, r'\[ECO "([A-E]\d{2})"\]') as eco_code,
     --[ECO "B10"]
-    COALESCE(REGEXP_EXTRACT(eco, r'https://www\.chess\.com/openings/(.*?)\-\d{1}\.'),REGEXP_EXTRACT(eco, r'https://www\.chess\.com/openings/(.*)')) as opening_line,
-    eco as eco_test,
+    COALESCE(REGEXP_EXTRACT(eco, r'https://www\.chess\.com/openings/(.*?)\-\d'),REGEXP_EXTRACT(eco, r'https://www\.chess\.com/openings/(.*)')) as opening_line,
     my_color,
     CASE
       WHEN my_color = 'white'
@@ -119,7 +123,18 @@ FROM final_clocks
 )
 
 SELECT
-  my_pov.*,
+  my_pov.game_url,
+  my_pov.end_time,
+  my_pov.end_time_local,
+  my_pov.time_class,
+  my_pov.time_control,
+  my_pov.my_color,
+  my_pov.my_rating,
+  my_pov.opp_rating,
+  my_pov.eco_code,
+  eco_families.opening_family,
+  my_pov.opening_line,
+  my_pov.my_result_code,
   CASE 
     WHEN my_result_code = 'win'
       THEN 'win'
@@ -137,3 +152,5 @@ SELECT
 FROM my_pov
 LEFT JOIN final_time
 ON final_time.url = my_pov.game_url
+LEFT JOIN `da-course-514702.chess_analytics.eco_families` as eco_families
+ON my_pov.eco_code = eco_families.eco_code

@@ -13,6 +13,8 @@ Filters:
 
 Columns:
   game_url            chess.com game URL; unique key
+  start_time          TIMESTAMP (UTC) from PGN header; use with end_time for gaps between games
+  start_time_local    DATETIME in America/New_York; use to compare to end_time_local
   end_time            TIMESTAMP (UTC); use for ordering
   end_time_local      DATETIME in America/New_York; use for hour/day analysis
   time_class          bullet / blitz / rapid; partition rating queries by this
@@ -53,6 +55,13 @@ WITH base as (
 my_pov as (
   SELECT
     url as game_url,
+    TIMESTAMP(
+      CONCAT(
+        REPLACE(REGEXP_EXTRACT(pgn, r'\[Date "(\d{4}.\d{2}.\d{2})"\]'),'.','-')
+        , ' '
+        , REGEXP_EXTRACT(pgn, r'\[StartTime "(\d{2}:\d{2}:\d{2})"\]'))
+    ) as start_time,
+    --[StartTime "16:35:36"]. [Date "2026.03.12"]
     TIMESTAMP_SECONDS(end_time) as end_time,
     DATETIME(TIMESTAMP_SECONDS(end_time),'America/New_York') as end_time_local,
     REGEXP_EXTRACT(pgn, r'\[ECO "([A-E]\d{2})"\]') as eco_code,
@@ -124,6 +133,8 @@ FROM final_clocks
 
 SELECT
   my_pov.game_url,
+  my_pov.start_time,
+  DATETIME(my_pov.start_time, 'America/New_York') as start_time_local,
   my_pov.end_time,
   my_pov.end_time_local,
   my_pov.time_class,

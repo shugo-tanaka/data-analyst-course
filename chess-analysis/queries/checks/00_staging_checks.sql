@@ -15,6 +15,10 @@ SELECT
   (SELECT n FROM raw_filtered)                          AS raw_rows,
   COUNT(DISTINCT game_url)                              AS distinct_games,    -- = view_rows
 
+  --start time
+  COUNTIF(start_time IS NULL)                           AS missing_start_time, -- = small
+  COUNTIF(start_time_local IS NULL)                     AS missing_start_time_local, -- = small
+
   -- Openings
   COUNTIF(eco_code IS NULL)                             AS missing_eco,       -- small
   COUNTIF(eco_code IS NOT NULL

@@ -1,7 +1,7 @@
 /*
 Q: Is my win rate affected by time into a playing session, possibly due to decline in focus?
 
-F: (as of 2026-12-28, 10-min session gap) How long I've been playing doesn't affect my results: games 40+ min into a session score 46.5% (303 games) vs 48.8% for a session's first game (2,694), within chance, and the pattern holds with a 5-min gap too; if tilt costs me, it's likely in loss streaks rather than session length.
+F: (data through 12/13/2026, 10-min session gap) How long I've been playing doesn't affect my results: games 40+ min into a session score 46.5% (303 games) vs 48.8% for a session's first game (2,694), within chance, and the pattern holds with a 5-min gap too; if tilt costs me, it's likely in loss streaks rather than session length.
 
 Time Buckets:
 0_first_game	new_session = 1	every session's first game

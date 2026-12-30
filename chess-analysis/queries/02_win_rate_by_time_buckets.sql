@@ -1,7 +1,7 @@
 /*
 Q: Is my win rate higher at a certain time of day?
 
-F: No clear winner when it comes to time of day. More games are needed to determine if late afternoon is has higher win rate with high reliability.
+F: (data through 12/13/2026) No clear winner when it comes to time of day. More games are needed to determine if late afternoon is has higher win rate with high reliability.
 
 Rapid: There seems to be not much difference amongst the time buckets. morning (46.1%), early afternoon (49.9%), late afternoon (48.7%), evening (48.5%), late night (48.4%), other (45.8%). Most of these are high reliability due to high game counts, except for late night (medium) and other (low). I'm surprised that morning wasn't a clear winner since I thought I would have more focus towards the morning. Rather, they are all within 2-4 percentage points of one another.
 

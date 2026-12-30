@@ -1,7 +1,7 @@
 /*
 Q: What is the win rate after a win or loss in the same session?
 
-F: (as of 2026-12-27, games within 5 minutes of the previous one) A single loss doesn't hurt my next game: rapid 48.3% after a loss vs 46.2% after a win (baseline 47.4%), blitz 48.4% vs 47.2% (baseline 49.2%), all within chance, so if tilt exists it's in fast requeues or loss streaks, not one result.
+F: (data through 12/13/2026, games within 5 minutes of the previous one) A single loss doesn't hurt my next game: rapid 48.3% after a loss vs 46.2% after a win (baseline 47.4%), blitz 48.4% vs 47.2% (baseline 49.2%), all within chance, so if tilt exists it's in fast requeues or loss streaks, not one result.
 
 Base Lines (games started within 5 minutes of previous game end)
   rapid - win rate 47.4%, loss_rate 46.7%, draw_rate 5.9%

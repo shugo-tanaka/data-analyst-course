@@ -1,5 +1,5 @@
 -- Q: What is my win rate by opening family, by color and time class (rapid 1550+, blitz 1200+)?
--- Finding: (as of 2026-12-22, rapid 1550+) I win 47.8% as White vs 52.3% as Black (~630 games each), and no major defense explains it: Sicilian 45.3% (106), Caro-Kann 44.8% (58) and Philidor 43.8% (48) are all within chance of my White average, so my White problem is broad, starting with my main opening, the Ruy Lopez (46.7% over 184 games).
+-- Finding: (data through 12/13/2026, rapid 1550+) I win 47.8% as White vs 52.3% as Black (~630 games each), and no major defense explains it: Sicilian 45.3% (106), Caro-Kann 44.8% (58) and Philidor 43.8% (48) are all within chance of my White average, so my White problem is broad, starting with my main opening, the Ruy Lopez (46.7% over 184 games).
 
 /*
 Details:

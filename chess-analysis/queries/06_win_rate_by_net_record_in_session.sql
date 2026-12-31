@@ -32,7 +32,7 @@ Caveats:
 Notes:
   - Bullet included: this query is about tilt and focus within a session, not openings or time-class
     win rates. Sessions are built from all games.
-  - Reliability: high 400+ games (about +/-5 pts), medium 100-399, low under 100 (+/-10 pts or more).
+  - Reliability: high >=400 games, medium >=100, low <100.
 */
 WITH w_secs_between_games as (
   SELECT

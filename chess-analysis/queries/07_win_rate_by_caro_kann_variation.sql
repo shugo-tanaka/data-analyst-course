@@ -33,7 +33,7 @@ Caveats:
 Notes:
   - Bullet excluded: played casually.
   - Rating cutoffs match query 01: rapid 1550+, blitz 1200+.
-  - Reliability: high 400+ games (about +/-5 pts), medium 100-399, low under 100 (+/-10 pts or more).
+  - Reliability: high >= 400 games, medium >=100, low <100.
 */
 
 WITH games_filtered AS (

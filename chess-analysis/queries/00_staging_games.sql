@@ -66,7 +66,10 @@ my_pov as (
     DATETIME(TIMESTAMP_SECONDS(end_time),'America/New_York') as end_time_local,
     REGEXP_EXTRACT(pgn, r'\[ECO "([A-E]\d{2})"\]') as eco_code,
     --[ECO "B10"]
-    COALESCE(REGEXP_EXTRACT(eco, r'https://www\.chess\.com/openings/(.*?)\-\d'),REGEXP_EXTRACT(eco, r'https://www\.chess\.com/openings/(.*)')) as opening_line,
+        COALESCE(
+      REGEXP_EXTRACT(eco, r'https://www\.chess\.com/openings/(.*?)(?:-|\.\.\.)\d'),
+      REGEXP_EXTRACT(eco, r'https://www\.chess\.com/openings/(.*)')
+    ) as opening_line,
     my_color,
     CASE
       WHEN my_color = 'white'
